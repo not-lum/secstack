@@ -7,7 +7,11 @@
 
 // TODO: add option to modify canaries in config file
 // Change secstack configuration in this file:
-#include "config/secstack_config.h"
+#ifndef SECSTACK_CUSTOM_CFG
+#   include "config/secstack_config.h"
+#else
+#   include SECSTACK_CUSTOM_CFG
+#endif
 
 
 #ifdef SECSTACK_DBG
