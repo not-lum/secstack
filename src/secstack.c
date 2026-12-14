@@ -54,6 +54,8 @@ const char *stack_error_str(StackStatus err) {
             return "struct left canary smash detected";
         case STACK_STRUCT_RIGHT_CANARY_SMASH_DETECTED:
             return "struct right canary smash detected";
+        case STACK_INDEX_OUT_OF_RANGE:
+            return "attempted to access stack by invalid index";
         default:
             return "unknown error";
     }
@@ -192,6 +194,31 @@ void stack_push(stack_t *stk, stk_elem_t elem, StackStatus *err) {
     ASSERT_OK(stk);
 }
 
+size_t stack_get_size(stack_t *stk) {
+    assert(stk != NULL);
+
+    return stk->size;
+}
+
+stk_elem_t *stack_get_elem_ptr(stack_t *stk, size_t ind, StackStatus *err) {
+    assert(stk != NULL);
+
+    if (ind >= stack_get_size(stk)) {
+        if (err != NULL) *err = STACK_INDEX_OUT_OF_RANGE;
+        return NULL;
+    }
+
+    return R_DATA + ind;
+}
+
+stk_elem_t stack_get_elem(stack_t *stk, size_t ind, StackStatus *err) {
+    assert(stk != NULL);
+    
+    stk_elem_t *elem_ptr = stack_get_elem_ptr(stk, ind, err);
+    if (elem_ptr != NULL) return *elem_ptr;
+
+    return (stk_elem_t){};
+}
 
 stk_elem_t stack_pop(stack_t *stk, StackStatus *err) {
     assert(stk != NULL);

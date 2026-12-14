@@ -46,7 +46,8 @@ typedef enum {
     STACK_NULL,
     STACK_DATA_BAD_ALIGNMENT,
     STACK_STRUCT_LEFT_CANARY_SMASH_DETECTED,
-    STACK_STRUCT_RIGHT_CANARY_SMASH_DETECTED
+    STACK_STRUCT_RIGHT_CANARY_SMASH_DETECTED,
+    STACK_INDEX_OUT_OF_RANGE
 } StackStatus;
 
 typedef struct stack_t {
@@ -81,3 +82,6 @@ StackStatus stack_verify(stack_t *stk);
 StackStatus canary_verify(stack_t *stk);
 void stack_destroy(stack_t *stk);
 StackStatus stack_pop_n(stack_t *stk, size_t n, ...);
+stk_elem_t *stack_get_elem_ptr(stack_t *stk, size_t ind, StackStatus *err);
+stk_elem_t stack_get_elem(stack_t *stk, size_t ind, StackStatus *err);
+size_t stack_get_size(stack_t *);
